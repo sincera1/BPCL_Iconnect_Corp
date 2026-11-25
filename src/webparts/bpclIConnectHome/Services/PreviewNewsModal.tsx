@@ -117,6 +117,9 @@ const PreviewNewsModal: React.FC<Props> = ({
                   className="d-block w-100"
                   src={img.url}
                   alt={item.Title || "News image"}
+                  onClick={() =>
+                    window.open(img.url, "_blank", "noopener,noreferrer")
+                  }
                   style={{
                     height: "auto",
                     maxHeight: "360px",
@@ -124,6 +127,7 @@ const PreviewNewsModal: React.FC<Props> = ({
                     objectFit: "scale-down",
                     display: "block",
                     margin: "0 auto",
+                    cursor: "pointer",
                   }}
                 />
 

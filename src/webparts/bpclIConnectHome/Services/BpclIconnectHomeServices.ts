@@ -315,7 +315,7 @@ export default class BpclIconnectHomeServices {
                     item.Thumbnail
                 );
 
-                
+
 
                 const likedUsers = item.LikedBy
                     ? item.LikedBy.map((u: { Id: number }) => u.Id)
@@ -864,6 +864,33 @@ export default class BpclIconnectHomeServices {
 
         return updatedLikes;
     }
+
+
+    public async incrementMostViewedCount(itemId: number): Promise<void> {
+        try {
+            const itemRef = this.publishingHubSp.web.lists
+                .getByTitle("CorpCommunication")
+                .items.getById(itemId);
+
+            // Get the current MostViewedCount
+            const item = await itemRef
+                .select("MostViewedCount")();
+
+            const currentCount = Number(item.MostViewedCount) || 0;
+
+            // Increment and update the count
+            await itemRef.update({
+                MostViewedCount: currentCount + 1
+            });
+
+        } catch (error) {
+            console.error(
+                `Failed to update MostViewedCount for item ${itemId}:`,
+                error
+            );
+        }
+    }
+
 
     // public async getEmployeeGreetings(): Promise<IEmployeeGreetingItem[]> {
 

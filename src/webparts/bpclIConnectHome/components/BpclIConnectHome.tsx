@@ -232,7 +232,7 @@ export default class IConnectHome extends React.Component<
   }
 
   private async loadPageData(): Promise<void> {
-  
+
     const [
       notifications,
       corporateNews,
@@ -352,8 +352,9 @@ export default class IConnectHome extends React.Component<
 
   private openBroadcastPreview = async (item: IBroadcastItem): Promise<void> => {
     try {
+      await this.homeService.incrementMostViewedCount(item.Id);
       const attachments = await this.homeService.getAttachments(item.Id);
-      console.log("Broadcast attachments from service:", attachments);
+      
 
       this.setState({
         showPreview: true,
@@ -375,6 +376,8 @@ export default class IConnectHome extends React.Component<
 
   private openEventPreview = async (item: ICorporateNewsItem): Promise<void> => {
     try {
+
+      await this.homeService.incrementMostViewedCount(item.Id);
       const attachments = await this.homeService.getAttachments(item.Id);
 
 
@@ -401,6 +404,7 @@ export default class IConnectHome extends React.Component<
   ): Promise<void> => {
     try {
 
+      await this.homeService.incrementMostViewedCount(item.Id);
 
       // If Staff Posting → no need to fetch preview + attachments
       if (item.NewsTypes?.TermGuid === "51ab6bdd-d1a1-46ea-8b1f-2cf59a46ea67") {

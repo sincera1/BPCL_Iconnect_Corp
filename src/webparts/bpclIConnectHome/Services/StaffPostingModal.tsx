@@ -139,7 +139,7 @@ const StaffPostingModal: React.FC<IProps> = ({
               No images found
             </div>
           ) : (
-            <Carousel interval={2000} controls indicators pause="hover">
+            <Carousel interval={null} controls indicators pause="hover">
               {orderedImages.map((file: any, i: number) => {
                 const imgUrl =
                   file.ServerRelativeUrl ||
